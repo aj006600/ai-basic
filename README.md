@@ -27,5 +27,7 @@
 |---:|---|
 | 1 | [Agent 與 ReAct](agent/01-agent-and-react.md) |
 | 2 | [Memory](agent/02-memory.md) |
+| 3 | [Context engineering](agent/03-context-engineering.md) |
+| 4 | [Harness](agent/04-harness.md) |
 
 先讀 LLM，再讀 RAG 和 Agent。時間不夠的話，先看每章開頭的一句話重點和每節的粗體字。
