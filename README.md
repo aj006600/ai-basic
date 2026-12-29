@@ -20,7 +20,8 @@
 | 3 | [檢索](rag/03-retrieval.md) |
 | 4 | [生成](rag/04-generation.md) |
 | 5 | [評估與除錯](rag/05-evaluation.md) |
-| 6 | [Knowledge graph、GraphRAG、LightRAG](rag/06-graph-rag.md) |
+| 6 | [進階 RAG](rag/06-advanced-rag.md) |
+| 7 | [Knowledge graph、GraphRAG、LightRAG](rag/07-graph-rag.md) |
 
 ## Agent
 
