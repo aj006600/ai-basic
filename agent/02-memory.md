@@ -1,8 +1,8 @@
-# 第 1 章 Memory
+# 第 2 章 Memory
 
 > LLM 本身**沒有記憶**，每次呼叫只看得到這次送進去的內容。**Short-term memory** 是這次對話的內容，問題在 context window 會滿；**long-term memory** 存在外部，跨對話保留，問題在記什麼、怎麼找回來、怎麼更新。
 
-## 1.1 LLM 是 stateless
+## 2.1 LLM 是 stateless
 
 **模型不會記得上一次呼叫。聊天機器人看起來記得，是因為程式每次都把前面的對話一起送進去。**
 
@@ -22,7 +22,7 @@
 
 最常見的誤解：和模型聊天，它就會學起來。對話不會即時改變模型的權重，要記住就必須由應用程式存下來，之後再放回 prompt。
 
-## 1.2 Short-term 與 long-term memory
+## 2.2 Short-term 與 long-term memory
 
 | | Short-term memory | Long-term memory |
 |---|---|---|
@@ -41,7 +41,7 @@ Long-term memory 常分成三種：
 | Episodic | 經歷過的事 | 上次訂位失敗，因為餐廳客滿 |
 | Procedural | 做事的方法 | 訂位前要先確認人數 |
 
-## 1.3 Context window 快滿時怎麼辦
+## 2.3 Context window 快滿時怎麼辦
 
 | 做法 | 說明 | 代價 |
 |---|---|---|
@@ -52,7 +52,7 @@ Long-term memory 常分成三種：
 
 最常見的組合是**較舊的對話做成摘要，加上最近幾輪的原文**。System prompt 和使用者的重要限制要固定保留，不能一起被刪掉。
 
-## 1.4 Long-term memory 怎麼做
+## 2.4 Long-term memory 怎麼做
 
 **四個步驟：寫入 → 儲存 → 檢索 → 更新。**
 
@@ -63,7 +63,7 @@ Long-term memory 常分成三種：
 
 記憶一定要用 `user_id` 隔離，避免把某個使用者的資料給了另一個人。也要讓使用者能查看和刪除，並避免儲存敏感資料。
 
-## 1.5 Memory 與 RAG 的差別
+## 2.5 Memory 與 RAG 的差別
 
 **兩者都是找出相關內容放進 prompt，技術可以共用，差別在資料的來源和用途。**
 

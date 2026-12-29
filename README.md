@@ -8,6 +8,7 @@
 |---:|---|
 | 1 | [Token](llm/01-token.md) |
 | 2 | [Transformer](llm/02-transformer.md) |
+| 3 | [Chain-of-Thought（CoT）](llm/03-chain-of-thought.md) |
 
 ## RAG
 
@@ -23,6 +24,7 @@
 
 | 章 | 內容 |
 |---:|---|
-| 1 | [Memory](agent/01-memory.md) |
+| 1 | [Agent 與 ReAct](agent/01-agent-and-react.md) |
+| 2 | [Memory](agent/02-memory.md) |
 
 先讀 LLM，再讀 RAG 和 Agent。時間不夠的話，先看每章開頭的一句話重點和每節的粗體字。
