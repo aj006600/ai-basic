@@ -4,7 +4,7 @@
 
 ## 1.1 Agent 是什麼
 
-**Agent = LLM + 工具 + 迴圈，通常再加上 [memory](02-memory.md)。** 和 workflow 的差別是**誰決定流程**：
+**Agent = LLM + 工具 + 迴圈，通常再加上 memory。** 和 workflow 的差別是**誰決定流程**：
 
 | | Workflow | Agent |
 |---|---|---|
@@ -56,7 +56,7 @@ Answer: 需要，今天台北的降雨機率是 80%。
 | 取得外部資訊 | ✗ | ✓ | ✓ |
 | 主要問題 | 沒有查證，可能編出內容 | 缺少規劃，不會依結果調整 | 呼叫次數多，較慢、較貴 |
 
-[CoT](../llm/04-chain-of-thought.md) 只在腦中推理；ReAct 邊推理邊查證，能依真實的結果修正下一步。
+CoT 只在腦中推理；ReAct 邊推理邊查證，能依真實的結果修正下一步。
 
 早期的 ReAct 靠 prompt 規定 `Thought:`、`Action:` 的格式，再由程式解析文字。現在多半直接用模型內建的 tool calling，概念一樣，但格式更穩定。
 

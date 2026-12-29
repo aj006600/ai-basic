@@ -11,7 +11,7 @@
 | 輸入 | 惡意內容、離題的問題、個資 |
 | 檢索和工具的結果 | 藏在文件、網頁裡的惡意指令 |
 | 工具執行前 | 有沒有權限、參數合不合理、要不要人確認 |
-| 輸出 | 有害內容、洩漏的個資、格式錯誤、[hallucination](../llm/06-hallucination.md) |
+| 輸出 | 有害內容、洩漏的個資、格式錯誤、hallucination |
 
 發現問題時有四種處理：放行、改寫（例如遮住個資）、擋下、交給人決定。
 
@@ -42,7 +42,7 @@
 
 **Jailbreak** 常和它一起被問：jailbreak 的目標是讓模型**繞過安全限制**，產生不該產生的內容；prompt injection 的目標是**改變應用程式要它做的事**。兩者的界線各家說法不同。
 
-和 [SQL injection](https://github.com/aj006600/sql-basic/blob/main/08-database-concepts.md#86-sql-injection-與-parameterized-query) 的差別：兩者都是把資料當成指令執行，但 SQL 有 parameterized query 能徹底分開，LLM 目前沒有同樣可靠的方法。
+和 SQL injection 的差別：兩者都是把資料當成指令執行，但 SQL 有 parameterized query 能徹底分開，LLM 目前沒有同樣可靠的方法。
 
 ## 5.4 怎麼防禦
 

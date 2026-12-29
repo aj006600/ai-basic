@@ -33,8 +33,8 @@ Agent 會跑很多步，工具結果一直累積，所以 agent 特別需要 con
 
 | 做法 | 意思 | 例子 |
 |---|---|---|
-| **Write**（寫到外面） | 把資訊存在 context window 之外 | 進度和筆記寫進檔案、[long-term memory](02-memory.md) |
-| **Select**（挑選） | 只拿這一步需要的 | [RAG](../rag/01-concepts.md)、只提供相關的工具 |
+| **Write**（寫到外面） | 把資訊存在 context window 之外 | 進度和筆記寫進檔案、long-term memory |
+| **Select**（挑選） | 只拿這一步需要的 | RAG、只提供相關的工具 |
 | **Compress**（壓縮） | 減少已經在裡面的內容 | 把舊對話做成摘要（compaction）、清掉舊的工具結果 |
 | **Isolate**（隔離） | 分到不同的 context window | 交給 sub-agent 查資料，只拿回結論 |
 

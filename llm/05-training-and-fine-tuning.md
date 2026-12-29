@@ -55,7 +55,7 @@ LoRA 這類只訓練少量參數的方法，統稱 **PEFT**（Parameter-Efficien
 
 ## 5.4 什麼時候該做 fine-tuning
 
-**依序嘗試：先改 prompt，缺知識加 [RAG](../rag/01-concepts.md)，行為還是不穩定才做 fine-tuning。**
+**依序嘗試：先改 prompt，缺知識加 RAG，行為還是不穩定才做 fine-tuning。**
 
 | 適合 | 不適合 |
 |---|---|

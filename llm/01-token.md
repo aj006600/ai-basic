@@ -43,7 +43,7 @@
 - 越貴、越慢。
 - 模型越容易漏掉重點，尤其是放在中間的資訊，這個現象叫 **lost in the middle**。
 
-所以只放需要的內容，這也是需要 [RAG](../rag/01-concepts.md) 和管理 [Memory](../agent/02-memory.md) 的原因。
+所以只放需要的內容，這也是需要 RAG 和管理 Memory 的原因。
 
 ## 1.5 Temperature 與 top-p
 
