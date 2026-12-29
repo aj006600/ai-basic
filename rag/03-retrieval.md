@@ -38,9 +38,33 @@ $$
 
 兩者都只比對**字面**，不懂語意：搜「退錢」找不到只寫「退款」的文件。中文還要先斷詞，斷得不好就會找不到。
 
-## 3.3 Hybrid search
+## 3.3 Sparse vector 與 dense vector
+
+**Dense vector 用一串數字表示整體的意思；sparse vector 的每個維度對應一個詞，數值是這個詞的重要程度，絕大多數是 0。**
+
+| | Dense vector | Sparse vector |
+|---|---|---|
+| 長相 | `[0.12, -0.53, 0.08, …]` | `{退貨: 1.0, 運費: 1.5, 負擔: 0.6}` |
+| 維度 | 幾百到幾千，幾乎都有值 | 詞彙表的大小，可達幾萬以上，只存不是 0 的 |
+| 怎麼產生 | Embedding model | BM25、TF-IDF，或 SPLADE 這類模型 |
+| 擅長 | 同義詞、換句話說 | 專有名詞、型號、關鍵字 |
+| 看得出為什麼找到 | 很難 | 可以，看是哪些詞對上 |
+| 常用的 index | HNSW | Inverted index（記錄每個詞出現在哪些文件） |
+
+分數用內積計算，只有**兩邊都有的詞**才會得分。例如問題是 `{退貨: 1.2, 運費: 0.8}`，和上表的文件相比：1.2 × 1.0 + 0.8 × 1.5 = 2.4。
+
+Sparse vector 有兩種來源：
+
+- **統計方法**（BM25、TF-IDF）：依詞出現的次數計算，不用模型，快又便宜，但只認得字面相同的詞。
+- **Learned sparse**（例如 **SPLADE**）：用模型決定每個詞的權重，還會**補上相關的詞**。文件只寫「退款」，也可能得到「退錢」的權重，所以能找到部分同義詞。代價是要跑模型，比 BM25 慢。
+
+最常見的誤解：以為 sparse 就是 BM25。BM25 只是其中一種，learned sparse 也是。
+
+## 3.4 Hybrid search
 
 **Vector search 擅長找意思相近的，keyword search 擅長找字面相同的，兩個一起用就是 hybrid search。**
+
+也常說成 **dense + sparse**：dense 是 vector search，sparse 是 BM25 或 SPLADE。
 
 | | Keyword search（BM25） | Vector search |
 |---|---|---|
@@ -49,7 +73,7 @@ $$
 
 兩邊的分數單位不同，不能直接相加，常用 **RRF**（Reciprocal Rank Fusion）依**名次**合併。
 
-## 3.4 Rerank
+## 3.5 Rerank
 
 **Rerank 是對找回來的候選再精細排序一次：先快速找出幾十到上百個，再挑出最相關的幾個放進 prompt。**
 

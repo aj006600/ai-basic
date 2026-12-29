@@ -8,8 +8,8 @@
 |---|---|---|
 | 建 index | Parent-child chunk、Contextual retrieval | Chunk 太碎，單獨看不懂 |
 | 檢索前 | Query rewriting、Multi-query、Decomposition、HyDE | 問題寫得不清楚，或和文件的說法不同 |
-| 檢索 | [Hybrid search](03-retrieval.md#33-hybrid-search)、Metadata filtering | 漏掉關鍵字，或找到不該找的資料 |
-| 檢索後 | [Rerank](03-retrieval.md#34-rerank)、Context compression | 找回來的太多、太雜 |
+| 檢索 | [Hybrid search](03-retrieval.md#34-hybrid-search)、Metadata filtering | 漏掉關鍵字，或找到不該找的資料 |
+| 檢索後 | [Rerank](03-retrieval.md#35-rerank)、Context compression | 找回來的太多、太雜 |
 | 整個流程 | Agentic RAG、[GraphRAG](07-graph-rag.md) | 查一次不夠，或要串連多份文件 |
 
 **最值得先做的是 hybrid search 加 rerank**：適用範圍廣，也不用改變整體流程。
