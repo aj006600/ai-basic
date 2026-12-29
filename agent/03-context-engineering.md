@@ -42,6 +42,6 @@ Agent 會跑很多步，工具結果一直累積，所以 agent 特別需要 con
 
 ## 3.4 Context 怎麼排
 
-- **不變的放前面，會變的放後面**：system prompt、工具定義放最前面，才能用到 prompt caching（見 [Prompt caching](../llm/03-kv-cache-and-flash-attention.md#32-prompt-caching)）。最常見的錯是在 system prompt 開頭放現在時間，後面的 cache 全部失效。
+- **不變的放前面，會變的放後面**：system prompt、工具定義放最前面，才能用到 prompt caching（見 [Prompt caching](../llm/03-inference-optimization.md#32-prompt-caching)）。最常見的錯是在 system prompt 開頭放現在時間，後面的 cache 全部失效。
 - **分段標清楚**：用標題或 XML tag 分開指令、資料、問題，模型才不會把資料當成指令。
 - **重要的不要埋在中間**：長文件放前面，問題和關鍵限制放最後。
