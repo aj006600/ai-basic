@@ -1,0 +1,28 @@
+# AI 基礎快速上手
+
+> AI 應用工程師面試前的 AI 基礎：每章只留最常見、最重要、最常被問的觀念，一個觀念用幾句話講完。
+
+## LLM
+
+| 章 | 內容 |
+|---:|---|
+| 1 | [Token](llm/01-token.md) |
+| 2 | [Transformer](llm/02-transformer.md) |
+
+## RAG
+
+| 章 | 內容 |
+|---:|---|
+| 1 | [觀念](rag/01-concepts.md) |
+| 2 | [建立 index](rag/02-indexing.md) |
+| 3 | [檢索](rag/03-retrieval.md) |
+| 4 | [生成](rag/04-generation.md) |
+| 5 | [評估與除錯](rag/05-evaluation.md) |
+
+## Agent
+
+| 章 | 內容 |
+|---:|---|
+| 1 | [Memory](agent/01-memory.md) |
+
+先讀 LLM，再讀 RAG 和 Agent。時間不夠的話，先看每章開頭的一句話重點和每節的粗體字。
