@@ -20,6 +20,8 @@ Prompt 裡最重要的三件事：**只根據提供的資料回答、資料不�
 
 放越多 chunk 不一定越好，不相關的內容會干擾模型，也會增加費用。
 
+回答後怎麼檢查，見 [Hallucination 與事實查核](../llm/06-hallucination.md)。
+
 ## 4.2 權限與 prompt injection
 
 - **權限要在檢索時過濾**，不能把使用者沒有權限的資料放進 prompt，再叫模型不要說。

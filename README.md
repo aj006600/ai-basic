@@ -11,6 +11,7 @@
 | 3 | [KV cache 與 FlashAttention](llm/03-kv-cache-and-flash-attention.md) |
 | 4 | [Chain-of-Thought（CoT）](llm/04-chain-of-thought.md) |
 | 5 | [訓練與 fine-tuning](llm/05-training-and-fine-tuning.md) |
+| 6 | [Hallucination 與事實查核](llm/06-hallucination.md) |
 
 ## RAG
 
