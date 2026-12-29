@@ -9,7 +9,7 @@
 | 建 index | Parent-child chunk、Contextual retrieval | Chunk 太碎，單獨看不懂 |
 | 檢索前 | Query rewriting、Multi-query、Decomposition、HyDE | 問題寫得不清楚，或和文件的說法不同 |
 | 檢索 | [Hybrid search](03-retrieval.md#34-hybrid-search)、Metadata filtering | 漏掉關鍵字，或找到不該找的資料 |
-| 檢索後 | [Rerank](03-retrieval.md#35-rerank)、Context compression | 找回來的太多、太雜 |
+| 檢索後 | [Rerank](03-retrieval.md#35-rerank)、MMR、Context compression | 找回來的太多、太雜、互相重複 |
 | 整個流程 | Agentic RAG、[GraphRAG](07-graph-rag.md) | 查一次不夠，或要串連多份文件 |
 
 **最值得先做的是 hybrid search 加 rerank**：適用範圍廣，也不用改變整體流程。
@@ -44,9 +44,10 @@ HyDE 的假設答案可能是錯的，只能用來檢索，不能當成答案。
 
 代價是每個 chunk 都要呼叫一次 LLM。較便宜的做法是只加上文件標題和章節名稱。
 
-## 6.4 檢索和檢索後：過濾與壓縮
+## 6.4 檢索和檢索後：過濾、去重複與壓縮
 
 - **Metadata filtering**：用日期、類別、權限先縮小範圍。例如問「2025 年的規定」，就只找 2025 年的文件，不要只靠 embedding 分辨年份。
+- **MMR（Maximal Marginal Relevance）**：挑選時同時考慮**和問題相關**，以及**和已經選的不重複**。前幾名常是內容幾乎一樣的 chunk，MMR 會換成不同面向的內容。它和 rerank 不同：rerank 只看相關性，MMR 加上多樣性。
 - **Context compression**：只留下 chunk 裡和問題相關的句子，減少 token 和干擾。代價是多一個步驟，也可能刪掉重要的內容。
 
 ## 6.5 Agentic RAG
@@ -78,6 +79,7 @@ HyDE 的假設答案可能是錯的，只能用來檢索，不能當成答案。
 | 問法和文件的用詞差很多 | Query rewriting、HyDE |
 | 對話中的後續問題答錯 | Query rewriting |
 | 找到對的 chunk，但內容不完整 | Parent-child chunk |
+| 找回來的內容都差不多 | MMR |
 | 一題要查好幾件事 | Decomposition，再考慮 agentic RAG |
 
 最常見的錯：一開始就把所有手法加上去。每一種都會增加延遲、費用和除錯難度，所以**一次加一種，用同一組測試題比較前後**，有變好才留下。
