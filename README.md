@@ -9,6 +9,7 @@
 | 1 | [Token](llm/01-token.md) |
 | 2 | [Transformer](llm/02-transformer.md) |
 | 3 | [Chain-of-Thought（CoT）](llm/03-chain-of-thought.md) |
+| 4 | [訓練與 fine-tuning](llm/04-training-and-fine-tuning.md) |
 
 ## RAG
 
