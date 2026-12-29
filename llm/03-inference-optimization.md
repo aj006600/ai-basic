@@ -73,7 +73,7 @@ LLM 的回應分兩個階段：
 
 兩者要取捨：同時處理的請求越多，throughput 越高，但每個人可能等得更久。
 
-## 3.5 Quantization
+## 3.5 Quantization 與 GPU 記憶體
 
 **用較低的精度存模型的權重，例如 16-bit 改成 4-bit，省記憶體，通常也更快，代價是品質可能下降。**
 
@@ -85,6 +85,29 @@ LLM 的回應分兩個階段：
 | 8-bit | 1 byte | 約 7 GB |
 | 4-bit | 0.5 byte | 約 3.5 GB |
 
-實際還要加上 KV cache，所以不能只看權重大小來選 GPU。
-
 8-bit 的品質通常很接近原本的模型，4-bit 的影響比較大，要用自己的測試題比較過再決定。
+
+實際還要加上 KV cache，所以不能只看權重大小來選 GPU：
+
+**GPU 記憶體 = 模型權重 + KV cache + 運算時的暫存空間**
+
+權重的大小是固定的，剩下的才能給 KV cache。每個請求越長、同時的請求越多，需要的 KV cache 越大。**記憶體不夠時有四個方向**：
+
+| 方向 | 代價 |
+|---|---|
+| 縮短每個請求的長度上限 | 太長的請求會被拒絕 |
+| 減少同時處理的請求 | Throughput 下降，要排隊 |
+| Quantization | 品質可能下降 |
+| 加 GPU，把模型拆到多張上 | 成本增加，GPU 之間要溝通 |
+
+對應到 vLLM 最常調整的參數（**2026 年 12 月，v0.36.0**；參數和預設值常改，使用前先查官方文件）：
+
+| 參數 | 做什麼 | 什麼時候要動 |
+|---|---|---|
+| `--max-model-len` | 一個請求的最大長度（prompt + output） | KV cache 不夠時，調低到實際需要的長度，或設 `auto` |
+| `--max-num-seqs` | 最多同時處理幾個請求 | 記憶體不夠時調低 |
+| `--tensor-parallel-size` | 把模型拆到幾張 GPU | 一張放不下時 |
+| `--max-num-batched-tokens` | 每一步最多處理幾個 token | 調高有利 TTFT 和 throughput，調低讓後續輸出更順 |
+| `--gpu-memory-utilization` | 可以用多少比例的 GPU 記憶體 | GPU 還要給別的程式用時才調低 |
+
+其他大多用預設值就好。`--gpu-memory-utilization` 在這一版的 NVIDIA、AMD GPU 上預設是 1.0，不用再照舊教學設成 0.9，設低只會讓 KV cache 變小。
