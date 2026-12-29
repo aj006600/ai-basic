@@ -22,6 +22,7 @@
 | 5 | [評估與除錯](rag/05-evaluation.md) |
 | 6 | [進階 RAG](rag/06-advanced-rag.md) |
 | 7 | [Knowledge graph、GraphRAG、LightRAG](rag/07-graph-rag.md) |
+| 8 | [多種格式的文件](rag/08-multi-format-documents.md) |
 
 ## Agent
 
