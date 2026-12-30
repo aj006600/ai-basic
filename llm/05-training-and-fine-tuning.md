@@ -53,7 +53,28 @@ LoRA 的另一個好處：訓練結果是很小的 adapter 檔案，同一個 ba
 
 LoRA 這類只訓練少量參數的方法，統稱 **PEFT**（Parameter-Efficient Fine-Tuning）。
 
-## 5.4 什麼時候該做 fine-tuning
+## 5.4 Distillation（模型蒸餾）
+
+**讓小模型（student）學習大模型（teacher）的輸出，用較低的成本得到接近的效果，通常針對特定任務。**
+
+| 做法 | Student 學什麼 | 條件 |
+|---|---|---|
+| 學機率分布（soft label） | Teacher 對每個 token 的機率 | 要拿得到 teacher 的機率，通常是開源模型 |
+| 學產生的回答 | Teacher 寫的回答，當成 SFT 的訓練資料 | 只要能呼叫 teacher，現在 LLM 最常見 |
+
+**為什麼 soft label 有用**：正確答案只說「這是貓」，teacher 的機率還會說「90% 是貓、9% 是狗、1% 是車」，多了「貓和狗比較像」的資訊。
+
+常和 quantization 一起被問，兩者都是讓模型更便宜，也可以一起用：
+
+| | Distillation | Quantization |
+|---|---|---|
+| 做法 | 訓練另一個較小的模型 | 同一個模型，用較低的精度儲存 |
+| 需要訓練 | ✓ | 通常不用 |
+| 代價 | 要準備資料和訓練，沒教到的任務可能變差 | 品質可能略降 |
+
+**要注意**：teacher 的錯誤和偏見也會被學進去，所以產生的資料要先篩選。另外，很多商用模型的條款限制用它的輸出訓練競爭的模型，使用前要先確認。
+
+## 5.5 什麼時候該做 fine-tuning
 
 **依序嘗試：先改 prompt，缺知識加 RAG，行為還是不穩定才做 fine-tuning。**
 
