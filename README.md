@@ -13,6 +13,7 @@
 | 5 | [訓練與 fine-tuning](llm/05-training-and-fine-tuning.md) |
 | 6 | [Hallucination 與事實查核](llm/06-hallucination.md) |
 | 7 | [多模態：語音、圖片、影片](llm/07-multimodal.md) |
+| 8 | [LLM API](llm/08-llm-api.md) |
 
 ## RAG
 
@@ -33,8 +34,8 @@
 |---:|---|
 | 1 | [Agent 與 ReAct](agent/01-agent-and-react.md) |
 | 2 | [Memory](agent/02-memory.md) |
-| 3 | [Context engineering](agent/03-context-engineering.md) |
-| 4 | [Harness](agent/04-harness.md) |
+| 3 | [Context engineering 與 Multi-agent](agent/03-context-engineering.md) |
+| 4 | [Harness 與 Agent 評估](agent/04-harness.md) |
 | 5 | [Guardrails 與 Prompt injection](agent/05-guardrails-and-prompt-injection.md) |
 | 6 | [Text-to-SQL 與 Semantic layer](agent/06-text-to-sql-and-semantic-layer.md) |
 | 7 | [MCP 與 Skill](agent/07-mcp-and-skills.md) |

@@ -109,5 +109,3 @@ LLM 的回應分兩個階段：
 | `--tensor-parallel-size` | 把模型拆到幾張 GPU | 一張放不下時 |
 | `--max-num-batched-tokens` | 每一步最多處理幾個 token | 調高有利 TTFT 和 throughput，調低讓後續輸出更順 |
 | `--gpu-memory-utilization` | 可以用多少比例的 GPU 記憶體 | GPU 還要給別的程式用時才調低 |
-
-其他大多用預設值就好。`--gpu-memory-utilization` 在這一版的 NVIDIA、AMD GPU 上預設是 1.0，不用再照舊教學設成 0.9，設低只會讓 KV cache 變小。
