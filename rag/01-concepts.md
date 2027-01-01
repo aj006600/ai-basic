@@ -24,14 +24,14 @@ LLM 的知識停在訓練資料的時間點，也不知道公司內部的資料�
 
 ```mermaid
 flowchart LR
-    subgraph offline["離線：建立 index"]
+    subgraph indexing["事先準備：建立 index"]
         D["文件"] --> C["Chunking"] --> E["Embedding"] --> V[("Vector DB")]
     end
-    subgraph online["線上：回答問題"]
+    subgraph query["收到問題時：檢索並回答"]
         Q["問題"] --> R["檢索"] --> K["Rerank"] --> P["組 prompt"] --> G["LLM 生成"]
     end
     V --> R
 ```
 
-- **離線**：文件清理後切成 chunk，算出 embedding，連同原文和 metadata（來源、日期、權限）存起來。
-- **線上**：找出和問題相關的 chunk，重新排序，挑前幾個放進 prompt，讓 LLM 回答。
+- **事先準備**：文件清理後切成 chunk，算出 embedding，連同原文和 metadata（來源、日期、權限）存起來。
+- **收到問題時**：找出和問題相關的 chunk，重新排序，挑前幾個放進 prompt，讓 LLM 回答。
