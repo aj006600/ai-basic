@@ -2,19 +2,19 @@
 
 > 進階 RAG 是在基本流程的每個階段補強：**檢索前改善問題，建 index 時改善 chunk，檢索後挑選和壓縮，必要時讓 LLM 自己決定要不要再查**。先找出錯在哪一段，再選對應的手法，不要全部加上去。
 
-## 6.1 手法總覽
+## 6.1 手法總覽 ★
 
 | 階段 | 常用手法 | 解決什麼問題 |
 |---|---|---|
 | 建 index | Parent-child chunk、Contextual retrieval | Chunk 太碎，單獨看不懂 |
 | 檢索前 | Query rewriting、Multi-query、Decomposition、HyDE | 問題寫得不清楚，或和文件的說法不同 |
-| 檢索 | [Hybrid search](03-retrieval.md#34-hybrid-search)、Metadata filtering | 漏掉關鍵字，或找到不該找的資料 |
-| 檢索後 | [Rerank](03-retrieval.md#35-rerank)、MMR、Context compression | 找回來的太多、太雜、互相重複 |
+| 檢索 | [Hybrid search](03-retrieval.md#34-hybrid-search-)、Metadata filtering | 漏掉關鍵字，或找到不該找的資料 |
+| 檢索後 | [Rerank](03-retrieval.md#35-rerank-)、MMR、Context compression | 找回來的太多、太雜、互相重複 |
 | 整個流程 | Agentic RAG、[GraphRAG](07-graph-rag.md) | 查一次不夠，或要串連多份文件 |
 
 **最值得先做的是 hybrid search 加 rerank**：適用範圍廣，也不用改變整體流程。
 
-## 6.2 檢索前：改善問題
+## 6.2 檢索前：改善問題 ★
 
 **使用者的問題常常太短、太模糊，或用詞和文件不同，先用 LLM 處理過再檢索。**
 
@@ -29,7 +29,7 @@
 
 HyDE 的假設答案可能是錯的，只能用來檢索，不能當成答案。
 
-## 6.3 建 index：改善 chunk
+## 6.3 建 index：改善 chunk ★
 
 **Parent-child chunk：用小 chunk 檢索，用大 chunk 回答。**
 
@@ -44,13 +44,13 @@ HyDE 的假設答案可能是錯的，只能用來檢索，不能當成答案。
 
 代價是每個 chunk 都要呼叫一次 LLM。較便宜的做法是只加上文件標題和章節名稱。
 
-## 6.4 檢索和檢索後：過濾、去重複與壓縮
+## 6.4 檢索和檢索後：過濾、去重複與壓縮 ★
 
 - **Metadata filtering**：用日期、類別、權限先縮小範圍。例如問「2025 年的規定」，就只找 2025 年的文件，不要只靠 embedding 分辨年份。
 - **MMR（Maximal Marginal Relevance）**：挑選時同時考慮**和問題相關**，以及**和已經選的不重複**。前幾名常是內容幾乎一樣的 chunk，MMR 會換成不同面向的內容。它和 rerank 不同：rerank 只看相關性，MMR 加上多樣性。
 - **Context compression**：只留下 chunk 裡和問題相關的句子，減少 token 和干擾。代價是多一個步驟，也可能刪掉重要的內容。
 
-## 6.5 Agentic RAG
+## 6.5 Agentic RAG ★
 
 **一般 RAG 的流程是寫死的；agentic RAG 讓 LLM 自己決定要不要查、查什麼、查哪裡、夠不夠、要不要再查。**
 
@@ -68,9 +68,9 @@ HyDE 的假設答案可能是錯的，只能用來檢索，不能當成答案。
 - **CRAG（Corrective RAG）**：先評估找回來的文件，不夠好就改用其他來源，例如網路搜尋。
 - **Self-RAG**：訓練模型自己判斷要不要檢索、文件有沒有用、答案有沒有根據。
 
-## 6.6 怎麼選
+## 6.6 怎麼選 ★
 
-依[除錯的順序](05-evaluation.md#52-答錯時怎麼檢查)找出問題，再選手法：
+依[除錯的順序](05-evaluation.md#52-答錯時怎麼檢查-)找出問題，再選手法：
 
 | 症狀 | 先試什麼 |
 |---|---|

@@ -2,7 +2,7 @@
 
 > 先用 **hybrid search**（vector search 加 keyword search）快速找出候選，再用 **rerank** 挑出最相關的幾個放進 prompt。
 
-## 3.1 Vector search
+## 3.1 Vector search ★
 
 **把問題也算成向量，找出和它最接近的 chunk。**
 
@@ -60,7 +60,7 @@ Sparse vector 有兩種來源：
 
 最常見的誤解：以為 sparse 就是 BM25。BM25 只是其中一種，learned sparse 也是。
 
-## 3.4 Hybrid search
+## 3.4 Hybrid search ★
 
 **Vector search 擅長找意思相近的，keyword search 擅長找字面相同的，兩個一起用就是 hybrid search。**
 
@@ -85,7 +85,7 @@ Sparse vector 有兩種來源：
 
 沒有測試資料時先用 RRF，有測試資料再調 alpha。
 
-## 3.5 Rerank
+## 3.5 Rerank ★
 
 **Rerank 是對找回來的候選再精細排序一次：先快速找出幾十到上百個，再挑出最相關的幾個放進 prompt。**
 

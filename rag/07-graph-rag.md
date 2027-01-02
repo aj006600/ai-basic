@@ -2,7 +2,7 @@
 
 > Knowledge graph 用**實體和關係**表示知識。GraphRAG 先把文件整理成圖和摘要再回答，擅長**跨文件串連**和**歸納整批資料**，代價是建 index 很貴。LightRAG 省掉摘要，讓查詢和更新更便宜。問單一事實，一般 RAG 通常就夠了。
 
-## 7.1 Knowledge graph
+## 7.1 Knowledge graph ★
 
 **用 node 表示實體（人、公司、產品），用 edge 表示關係。最小單位是 triple：（主詞, 關係, 受詞）。**
 
@@ -24,7 +24,7 @@ flowchart LR
 
 圖通常存在 graph database，例如 Neo4j，用 Cypher 查詢。以前靠人工或規則建圖，現在常用 LLM 從文件抽取，但可能抽錯或漏抽。
 
-## 7.2 GraphRAG
+## 7.2 GraphRAG ★
 
 **一般 RAG 只找出最相似的幾段，所以答不好兩種問題：**
 
@@ -46,7 +46,7 @@ GraphRAG 廣義是指**檢索時用到圖的 RAG**，狹義是指 Microsoft 2024
 
 主要缺點：建 index 要大量呼叫 LLM，又慢又貴；資料更新時，community 和報告可能要重做。
 
-## 7.3 LightRAG
+## 7.3 LightRAG ★
 
 **LightRAG 保留圖，拿掉 community 報告，改用兩層關鍵字檢索，所以查詢更便宜，也更容易更新。**
 
@@ -64,7 +64,7 @@ GraphRAG 廣義是指**檢索時用到圖的 RAG**，狹義是指 Microsoft 2024
 
 最常見的誤解：以為 LightRAG 建 index 很便宜。它一樣要用 LLM 抽取每個 chunk，主要省的是**報告、查詢和更新**。
 
-## 7.4 什麼時候用
+## 7.4 什麼時候用 ★
 
 | 需求 | 建議 |
 |---|---|

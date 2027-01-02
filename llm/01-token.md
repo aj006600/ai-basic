@@ -34,7 +34,7 @@
 
 常被問的例子：為什麼 LLM 會數錯 `strawberry` 有幾個 `r`？因為模型看到的是 token，不是一個一個字母。
 
-## 1.4 Context window
+## 1.4 Context window ★
 
 **Context window 是模型一次能處理的 token 上限，system prompt、對話紀錄、檢索到的資料、這次的 output 通常都算在內。**
 
@@ -45,7 +45,7 @@
 
 所以只放需要的內容，這也是需要 RAG 和管理 Memory 的原因。
 
-## 1.5 Temperature 與 top-p
+## 1.5 Temperature 與 top-p ★
 
 **模型每一步輸出的是所有 token 的機率，再從中抽一個。Temperature 和 top-p 控制怎麼抽。**
 

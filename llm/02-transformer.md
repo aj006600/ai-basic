@@ -2,7 +2,7 @@
 
 > Transformer 用 **self-attention** 讓每個 token 直接參考其他 token，可以平行訓練，也抓得到長距離的關係。現在的 LLM 大多是 **decoder-only** 的 Transformer。
 
-## 2.1 為什麼取代 RNN
+## 2.1 為什麼取代 RNN ★
 
 | | RNN | Transformer |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 平行指的是**訓練和讀 prompt** 的時候。產生回答時，還是一次一個 token。
 
-## 2.2 Self-attention 與 Q、K、V
+## 2.2 Self-attention 與 Q、K、V ★
 
 **每個 token 依照和其他 token 的相關程度，把它們的資訊加權加總，得到帶有上下文的新向量。**
 
@@ -47,13 +47,13 @@ $$
 
 常被追問：**為什麼要除以 $\sqrt{d_k}$ ？** 維度越大，內積的數值越容易變得很大，softmax 會幾乎只集中在一個 token，gradient 變得很小，難以訓練。
 
-## 2.3 Multi-head attention
+## 2.3 Multi-head attention ★
 
 **同時做多組 attention，每組有自己的 Q、K、V 矩陣，可以學到不同的關係，最後把結果接起來，再做一次線性轉換。**
 
 例如有的 head 關注文法，有的關注代名詞指誰。實際上每個 head 學到什麼是訓練出來的，不是人指定的。
 
-## 2.4 Transformer block 的組成
+## 2.4 Transformer block 的組成 ★
 
 **模型由很多個相同結構的 block 疊起來，每個 block 主要是 attention 加 FFN。**
 
@@ -66,7 +66,7 @@ $$
 
 另外還需要 **positional encoding**：attention 本身不知道順序，沒有位置資訊就分不出「狗咬人」和「人咬狗」。原始論文把位置向量加到 embedding 上，現在的 LLM 多用 **RoPE**，在 attention 裡旋轉 Q 和 K 來表示相對位置。
 
-## 2.5 Encoder 與 decoder
+## 2.5 Encoder 與 decoder ★
 
 **Encoder 每個 token 能看到整段文字，適合理解；decoder 每個 token 只能看到自己和前面的 token，適合生成。**
 

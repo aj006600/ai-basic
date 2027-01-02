@@ -4,7 +4,7 @@
 
 這章假設文件已經是乾淨的文字。PDF、Excel、圖片要先解析，見[多種格式的文件](08-multi-format-documents.md)。
 
-## 2.1 Chunking
+## 2.1 Chunking ★
 
 **把文件切成小段再檢索。太小會缺少上下文，太大會混入不相關的內容，讓 embedding 失焦。**
 

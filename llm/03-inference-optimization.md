@@ -2,11 +2,11 @@
 
 > 四個最常被問的技術：**KV cache** 不重算前面的 token；**FlashAttention** 少搬資料；**continuous batching** 讓 GPU 不閒置；**quantization** 用較低的精度省記憶體。vLLM 這類推論引擎把它們整合在一起。
 
-## 3.1 KV cache
+## 3.1 KV cache ★
 
 **生成時把前面 token 算過的 K 和 V 存起來，下一步只要算新的 token，不用整段重算。**
 
-可以重用，是因為 causal mask（見 [Transformer](02-transformer.md#25-encoder-與-decoder)） 讓前面的 token 看不到後面，後面接什麼都不會改變它們的 K 和 V。
+可以重用，是因為 causal mask（見 [Transformer](02-transformer.md#25-encoder-與-decoder-)） 讓前面的 token 看不到後面，後面接什麼都不會改變它們的 K 和 V。
 
 代價是佔記憶體：對話越長、同時服務的人越多，KV cache 越大。
 
@@ -17,13 +17,13 @@ LLM 的回應分兩個階段：
 | Prefill | 平行處理整段 prompt，建立 KV cache | 第一個 token 要等多久（TTFT） |
 | Decode | 一次產生一個 token | 後續輸出的速度 |
 
-## 3.2 Prompt caching
+## 3.2 Prompt caching ★
 
 **Prompt caching 是同樣的概念用在不同請求之間：開頭完全相同的部分可以重用。**
 
 所以 prompt 要把**不變的內容放前面**（system prompt、文件），**會變的放後面**（使用者的問題）。
 
-## 3.3 FlashAttention
+## 3.3 FlashAttention ★
 
 **FlashAttention 是 attention 在 GPU 上更快、更省記憶體的算法，結果和標準的 attention 相同，不是近似。**
 
@@ -49,7 +49,7 @@ LLM 的回應分兩個階段：
 | 用在哪 | 生成時 | 訓練和生成都可以，序列長時效果最明顯 |
 | 對記憶體 | 會多佔記憶體 | 減少記憶體 |
 
-## 3.4 LLM 部署與 vLLM
+## 3.4 LLM 部署與 vLLM ★
 
 **自己部署時，目標是讓同一張 GPU 同時服務更多人。vLLM 是最常見的開源推論引擎，核心是下面兩個技術。**
 
@@ -73,7 +73,7 @@ LLM 的回應分兩個階段：
 
 兩者要取捨：同時處理的請求越多，throughput 越高，但每個人可能等得更久。
 
-## 3.5 Quantization 與 GPU 記憶體
+## 3.5 Quantization 與 GPU 記憶體 ★
 
 **用較低的精度存模型的權重，例如 16-bit 改成 4-bit，省記憶體，通常也更快，代價是品質可能下降。**
 

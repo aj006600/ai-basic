@@ -40,4 +40,4 @@
 | 6 | [Text-to-SQL 與 Semantic layer](agent/06-text-to-sql-and-semantic-layer.md) |
 | 7 | [MCP 與 Skill](agent/07-mcp-and-skills.md) |
 
-先讀 LLM，再讀 RAG 和 Agent。時間不夠的話，先看每章開頭的一句話重點和每節的粗體字。
+先讀 LLM，再讀 RAG 和 Agent。時間不夠的話，先看每章開頭的一句話重點和每節的粗體字。標 ★ 的小節是跑過一輪還不熟、要優先複習的。

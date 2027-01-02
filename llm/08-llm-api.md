@@ -25,7 +25,7 @@ messages = [
 
 各家的寫法略有不同：OpenAI 較新的模型用 `developer` 取代 `system`，Claude 的 system prompt 通常放在獨立的 `system` 參數。
 
-## 8.2 `max_tokens`
+## 8.2 `max_tokens` ★
 
 **限制的是 output，不是 input。** 它只是上限：到了就直接截斷，模型不會因此把回答寫得更精簡。想要短的回答，要寫在 prompt 裡。
 
@@ -35,7 +35,7 @@ messages = [
 
 OpenAI 的 Chat Completions 已經改用 `max_completion_tokens`，意思相同。
 
-## 8.3 為什麼停下來
+## 8.3 為什麼停下來 ★
 
 **每次都要檢查停止的原因，不能假設回答是完整的。**
 
@@ -47,7 +47,7 @@ OpenAI 的 Chat Completions 已經改用 `max_completion_tokens`，意思相同�
 
 最常見的錯：輸出 JSON 時被截斷，程式解析失敗，卻以為是模型格式寫錯。
 
-## 8.4 Streaming
+## 8.4 Streaming ★
 
 **設定 `stream=True` 後，伺服器用 SSE（Server-Sent Events）一段一段送回來，每段只有新增的內容（delta），客戶端依順序接起來就是完整的回覆。**
 
